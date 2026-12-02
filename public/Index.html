@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="auth" class="auth">
+  <form id="authForm" class="card" autocomplete="on">
+    <h1>Relay</h1>
+    <p id="authSub">Sign in to join the conversation.</p>
+    <label for="u">Username</label>
+    <input id="u" autocomplete="username" required>
+    <label for="p">Password</label>
+    <input id="p" type="password" autocomplete="current-password" required>
+    <p id="authErr" class="err" role="alert"></p>
+    <button id="authBtn" class="btn">Sign in</button>
+    <a href="#" id="authSwitch">Create an account</a>
+  </form>
+</main>
+
+<div id="app" class="app" hidden>
+  <aside id="side" class="side">
+    <div class="me"><b id="meName"></b><button id="out" class="link">Sign out</button></div>
+    <div class="head">Rooms <button id="addRoom" class="plus" aria-label="Create room">+</button></div>
+    <ul id="roomList"></ul>
+    <div class="head">Direct messages</div>
+    <ul id="dmList"></ul>
+    <div class="head">People</div>
+    <ul id="userList"></ul>
+  </aside>
+  <section class="chat">
+    <header>
+      <button id="menu" class="link" aria-label="Menu">☰</button>
+      <h2 id="title"></h2>
+      <span id="status" class="status">online</span>
+    </header>
+    <div id="msgs" class="msgs" aria-live="polite"></div>
+    <div id="typing" class="typing"></div>
+    <form id="composer" class="composer">
+      <input id="text" placeholder="Type a message" maxlength="1000" autocomplete="off">
+      <button class="btn">Send</button>
+    </form>
+  </section>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
